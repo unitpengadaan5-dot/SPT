@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Aplikasi Upload SPT Tahunan ASN – mudah digunakan di semua perangkat." />
+  <meta name="theme-color" content="#06070f" />
+  <title>SIPAS — Upload SPT Tahunan ASN</title>
+
+  <!-- Preconnect untuk percepat font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Hanya muat 2 weight, pakai font-display=swap agar tidak blokir render -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <div class="logo" aria-label="SIPAS – Sistem Pelaporan SPT ASN">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">SIPAS</span>
+          <span class="logo-sub">Rumkit Tk. II dr. Soepraoen</span>
+        </div>
+      </div>
+      <div class="header-badge" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Sistem Aktif</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <main class="main" id="konten-utama" role="main">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="judul-utama">
+      <div class="hero-tag" aria-hidden="true">📄 Laporan Pajak Tahunan</div>
+      <h1 id="judul-utama" class="hero-title">
+        Sistem Pelaporan SPT ASN<br>
+        <span class="hero-hl">Rumkit Tk. II dr. Soepraoen</span>
+      </h1>
+      <p class="hero-desc">
+        Unggah dokumen SPT Tahunan Anda dalam format <strong>PDF</strong> atau <strong>JPG</strong> dengan mudah dan aman.
+      </p>
+    </section>
+
+    <!-- Layout utama -->
+    <div class="layout">
+
+      <!-- ══════ KARTU UPLOAD ══════ -->
+      <div class="upload-card" role="region" aria-label="Form Upload SPT">
+
+        <!-- Indikator langkah -->
+        <nav class="steps" aria-label="Langkah pengisian">
+          <div class="step active" id="s1" aria-current="step">
+            <div class="step-num" aria-hidden="true">1</div>
+            <span>Data Diri</span>
+          </div>
+          <div class="step-line" id="sl1" aria-hidden="true"></div>
+          <div class="step" id="s2">
+            <div class="step-num" aria-hidden="true">2</div>
+            <span>Unggah File</span>
+          </div>
+          <div class="step-line" id="sl2" aria-hidden="true"></div>
+          <div class="step" id="s3">
+            <div class="step-num" aria-hidden="true">3</div>
+            <span>Selesai</span>
+          </div>
+        </nav>
+
+        <!-- ── LANGKAH 1: Data Diri ── -->
+        <section class="fstep" id="step1" aria-labelledby="h-step1">
+          <div class="fheader">
+            <h2 id="h-step1">📋 Data Pegawai</h2>
+            <p>Isi dengan huruf kapital sesuai data kepegawaian Anda.</p>
+          </div>
+
+          <div class="fgroup">
+            <label class="flabel" for="nama">
+              👤 Nama Lengkap
+              <span class="req" aria-label="wajib diisi">*</span>
+            </label>
+            <input
+              id="nama" type="text" class="finput"
+              placeholder="Contoh: BUDI SANTOSO"
+              autocomplete="name" autocorrect="off" spellcheck="false"
+              aria-required="true" aria-describedby="namaErr"
+            />
+            <div class="ferr" id="namaErr" role="alert" aria-live="polite">
+              ⚠️ Nama lengkap wajib diisi
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <label class="flabel" for="nip">
+              🪪 NIP (Nomor Induk Pegawai)
+              <span class="req" aria-label="wajib diisi">*</span>
+            </label>
+            <input
+              id="nip" type="text" inputmode="numeric" class="finput"
+              placeholder="18 digit angka, contoh: 199001012015031001"
+              maxlength="18" autocomplete="off"
+              aria-required="true" aria-describedby="nipHint nipErr"
+            />
+            <p class="fhint" id="nipHint">NIP terdiri dari 18 digit angka</p>
+            <div class="ferr" id="nipErr" role="alert" aria-live="polite">
+              ⚠️ NIP harus 18 digit angka
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <label class="flabel" for="tahun">
+              📅 Tahun Pajak
+              <span class="req" aria-label="wajib diisi">*</span>
+            </label>
+            <div class="swrap">
+              <select id="tahun" class="fselect" aria-required="true" aria-describedby="tahunErr">
+                <option value="">— Pilih Tahun Pajak —</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+              </select>
+              <span class="sarrow" aria-hidden="true">▼</span>
+            </div>
+            <div class="ferr" id="tahunErr" role="alert" aria-live="polite">
+              ⚠️ Tahun pajak wajib dipilih
+            </div>
+          </div>
+
+          <button
+            class="btn btn-next w100"
+            onclick="goStep2()"
+            aria-label="Lanjut ke langkah 2: unggah berkas"
+          >
+            Lanjutkan →
+          </button>
+        </section>
+
+        <!-- ── LANGKAH 2: Upload File ── -->
+        <section class="fstep hidden" id="step2" aria-labelledby="h-step2">
+          <div class="fheader">
+            <h2 id="h-step2">📂 Unggah Berkas SPT</h2>
+            <p>Pilih file SPT Anda. Diterima: <strong>PDF</strong> atau <strong>JPG/JPEG</strong> – Maksimal <strong>1 MB</strong></p>
+          </div>
+
+          <!-- Ringkasan data -->
+          <div class="summary" id="summary" aria-label="Ringkasan data yang diisi">
+            <div class="srow">
+              <span class="slabel">👤 Nama</span>
+              <span class="sval" id="sNama">—</span>
+            </div>
+            <div class="srow">
+              <span class="slabel">🪪 NIP</span>
+              <span class="sval" id="sNip">—</span>
+            </div>
+            <div class="srow">
+              <span class="slabel">📅 Tahun Pajak</span>
+              <span class="sval" id="sTahun">—</span>
+            </div>
+          </div>
+
+          <!-- Area upload -->
+          <div
+            class="dropzone"
+            id="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Klik untuk memilih file SPT"
+            onclick="document.getElementById('fileInput').click()"
+            onkeydown="if(event.key==='Enter'||event.key===' ')document.getElementById('fileInput').click()"
+          >
+            <input
+              type="file" id="fileInput"
+              accept=".pdf,.jpg,.jpeg"
+              hidden
+              aria-label="Pilih file SPT"
+            />
+            <div class="dz-icon" aria-hidden="true">⬆️</div>
+            <p class="dz-title">Ketuk di sini untuk memilih file</p>
+            <p class="dz-sub">atau seret & lepas file ke kotak ini</p>
+            <p class="dz-formats">📄 PDF &nbsp;|&nbsp; 🖼️ JPG / JPEG &nbsp;|&nbsp; Maks. 1 MB</p>
+          </div>
+
+          <!-- Preview file -->
+          <div class="file-preview hidden" id="filePreview" role="region" aria-label="File yang dipilih">
+            <div class="fp-row">
+              <div id="fpBadge" class="fp-badge" aria-hidden="true"></div>
+              <div class="fp-meta">
+                <span id="fpName" class="fp-name"></span>
+                <span id="fpSize" class="fp-size"></span>
+              </div>
+              <button
+                class="fp-del"
+                onclick="clearFile()"
+                aria-label="Hapus file yang dipilih"
+              >✕</button>
+            </div>
+            <div class="fp-img-wrap hidden" id="fpImgWrap">
+              <img id="fpImg" src="" alt="Pratinjau file SPT yang dipilih" />
+            </div>
+          </div>
+
+          <div class="ferr" id="fileErr" role="alert" aria-live="polite">
+            ⚠️ Berkas SPT wajib dipilih sebelum mengirim
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-back" onclick="goStep1()" aria-label="Kembali ke langkah 1">
+              ← Kembali
+            </button>
+            <button class="btn btn-next" id="submitBtn" onclick="submitSPT()" aria-label="Kirim berkas SPT">
+              Kirim SPT ✓
+            </button>
+          </div>
+        </section>
+
+        <!-- ── LANGKAH 3: Sukses ── -->
+        <section class="fstep hidden" id="step3" aria-labelledby="h-step3" aria-live="polite">
+          <div class="success-wrap">
+            <div class="sc-icon" aria-hidden="true">✅</div>
+            <h2 id="h-step3" class="sc-title">SPT Berhasil Dikirim!</h2>
+            <p class="sc-sub">Berkas Anda sudah tercatat dalam sistem. Simpan bukti pengiriman di bawah ini.</p>
+
+            <!-- Bukti -->
+            <div class="receipt" role="region" aria-label="Bukti pengiriman">
+              <div class="rc-head">🧾 Bukti Pengiriman</div>
+              <div class="rc-body">
+                <div class="rc-row"><span>Nama</span><span id="rcNama">—</span></div>
+                <div class="rc-row"><span>NIP</span><span id="rcNip">—</span></div>
+                <div class="rc-row"><span>Tahun Pajak</span><span id="rcTahun">—</span></div>
+                <div class="rc-row"><span>Nama File</span><span id="rcFile">—</span></div>
+                <div class="rc-row"><span>Waktu Kirim</span><span id="rcTime">—</span></div>
+                <div class="rc-row hi"><span>No. Referensi</span><strong id="rcRef">—</strong></div>
+              </div>
+            </div>
+
+            <div class="btn-col">
+              <button class="btn btn-dl" onclick="downloadReceipt()">
+                ⬇️ Unduh Bukti Pengiriman
+              </button>
+              <button class="btn btn-back2" onclick="resetAll()">
+                🔄 Unggah SPT Lagi
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /upload-card -->
+
+      <!-- ══════ SIDEBAR INFO ══════ -->
+      <aside class="sidebar" aria-label="Informasi penting">
+        <div class="info-card">
+          <div class="info-ico" aria-hidden="true">⏰</div>
+          <div>
+            <h3>Batas Waktu</h3>
+            <p>SPT Tahunan wajib dilaporkan paling lambat <strong>31 Maret</strong> setiap tahunnya.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-ico" aria-hidden="true">🔒</div>
+          <div>
+            <h3>Aman & Terjamin</h3>
+            <p>File Anda tersimpan aman di sistem instansi. Tidak perlu login akun apapun.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-ico" aria-hidden="true">📄</div>
+          <div>
+            <h3>Format yang Diterima</h3>
+            <p>File <strong>PDF</strong> dan <strong>JPG/JPEG</strong>, ukuran maksimal <strong>1 MB</strong>.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-ico" aria-hidden="true">🧾</div>
+          <div>
+            <h3>Bukti Pengiriman</h3>
+            <p>Setelah upload berhasil, Anda bisa mengunduh bukti pengiriman sebagai arsip.</p>
+          </div>
+        </div>
+      </aside>
+
+    </div><!-- /layout -->
+
+    <!-- ══ OVERLAY PROGRESS ══ -->
+    <div
+      class="progress-overlay hidden"
+      id="progressOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="progLabel"
+      aria-live="assertive"
+    >
+      <div class="progress-box">
+        <div class="prog-spinner" aria-hidden="true">⏳</div>
+        <p class="prog-label" id="progLabel">Mengunggah berkas...</p>
+        <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBar">
+          <div class="prog-fill" id="progFill"></div>
+        </div>
+        <span class="prog-pct" id="progPct" aria-live="polite">0%</span>
+        <p class="prog-note">Harap tunggu, jangan tutup halaman ini.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer" role="contentinfo">
+    <p>© 2026 SIPAS — Sistem Pelaporan SPT ASN Rumkit Tk. II dr. Soepraoen</p>
+    <p class="footer-sub">Develop By <strong>Myska Dianur Pratiwi, S.Kom</strong></p>
+  </footer>
+
+  <!-- Scripts di akhir agar tidak blokir render halaman -->
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
